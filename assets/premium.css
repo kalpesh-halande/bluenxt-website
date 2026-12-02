@@ -1,0 +1,336 @@
+/* =====================================================================
+   bluenxt premium design layer (Dec 2026)
+   Additive visual layer shared by every page. It changes presentation
+   only: no content, section order or behaviour is altered here.
+   Decorative nodes are injected by assets/premium.js and are always
+   aria-hidden and pointer-events:none.
+   ===================================================================== */
+
+:root{
+  --px-navy:#0B111E;
+  --px-ink:#04121F;
+  --px-blue:#2251FF;
+  --px-blue-2:#3B82F6;
+  --px-cyan:#22D3EE;
+  --px-gold:#FBBD23;
+  --px-ease:cubic-bezier(.22,1,.36,1);
+  --px-grain:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 1. Typography ---------- */
+html{-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"cv11","ss01"}
+
+main h1,main section h2,main section h3,main section h4,
+.site-footer h2,.site-footer h3,.site-footer h4,dialog h2,dialog h3{
+  font-family:Manrope,Inter,system-ui,sans-serif!important;
+  font-optical-sizing:auto;
+}
+/* win over page-level heading rules for the family only; page-specific hero sizes stay intact */
+html body main :is(h1,h2,h3,h4):not(.px-none){font-family:Manrope,Inter,system-ui,sans-serif!important}
+main h1{
+  font-size:clamp(40px,5.3vw,80px)!important;
+  font-weight:500!important;
+  line-height:1.02!important;
+  letter-spacing:-.042em!important;
+  text-wrap:balance;
+}
+main section h2{
+  font-size:clamp(30px,3.9vw,56px)!important;
+  font-weight:500!important;
+  line-height:1.06!important;
+  letter-spacing:-.036em!important;
+  text-wrap:balance;
+}
+main h1 :is(b,em,span,strong),main section h2 :is(b,em,span,strong){font-weight:600!important}
+main section h3{font-weight:600!important;letter-spacing:-.018em;line-height:1.2}
+main section h4{font-weight:600!important;letter-spacing:-.01em}
+main section p{text-wrap:pretty}
+main section :is(p,li){line-height:1.62}
+
+/* Accent words inside headlines (only those already set apart by colour; tagged by JS) */
+.px-accent{
+  background-image:linear-gradient(100deg,#7FB2FF 0%,var(--px-cyan) 45%,#9CC4FF 70%,#7FB2FF 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  animation:px-sheen 9s linear infinite;
+}
+.px-light .px-accent{
+  background-image:linear-gradient(100deg,var(--px-blue) 0%,#0A8BD8 45%,#4D6BFF 70%,var(--px-blue) 100%);
+}
+@keyframes px-sheen{to{background-position:-220% 0}}
+
+/* Eyebrow / kicker labels: plain, quiet coloured text (reference style) */
+.px-kick{font-size:14px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.4!important}
+.px-dark .px-kick{color:#4FC3F7!important}
+.px-light .px-kick{color:var(--px-blue)!important}
+
+/* Body copy: DM Sans everywhere the page used Inter/Poppins (tagged by JS) */
+.px-f{font-family:"DM Sans",Inter,system-ui,sans-serif!important}
+/* Index numbers ("01", "04 / 05", "Capability 01"): monospace */
+.px-mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace!important;font-weight:500!important;letter-spacing:.02em!important;font-variant-numeric:tabular-nums}
+
+/* ---------- 2. Section decoration layer ---------- */
+.px-sec{isolation:isolate}
+.px-sec.px-pos{position:relative}
+.px-deco{
+  position:absolute;inset:0;z-index:-1;overflow:hidden;
+  pointer-events:none;contain:strict;
+}
+.px-deco > *{position:absolute;pointer-events:none}
+
+/* grain shared by every dark surface */
+.px-grain{inset:0;background-image:var(--px-grain);background-size:220px;opacity:.07;mix-blend-mode:overlay}
+.px-light .px-grain{opacity:.035;mix-blend-mode:multiply}
+
+/* top hairline beam (bluenxt.ai signature) */
+.px-beam{left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(59,130,246,.45) 25%,rgba(34,211,238,.75) 50%,rgba(59,130,246,.45) 75%,transparent 100%);
+  opacity:.8}
+.px-beam::after{content:"";position:absolute;top:-1px;height:3px;width:22%;left:-22%;
+  background:radial-gradient(closest-side,rgba(165,240,255,.95),transparent);filter:blur(1px);
+  animation:px-beam 7s var(--px-ease) infinite}
+@keyframes px-beam{0%{left:-22%}60%,100%{left:100%}}
+.px-light .px-beam{background:linear-gradient(90deg,transparent,rgba(34,81,255,.22) 30%,rgba(34,211,238,.35) 50%,rgba(34,81,255,.22) 70%,transparent);opacity:1}
+.px-light .px-beam::after{display:none}
+
+/* aurora blobs */
+.px-blob{border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.px-blob.b1{width:46vw;height:46vw;max-width:720px;max-height:720px;left:-12vw;top:-18vw;
+  background:radial-gradient(circle,rgba(34,81,255,.55),transparent 65%);animation:px-drift-a 26s ease-in-out infinite alternate}
+.px-blob.b2{width:38vw;height:38vw;max-width:620px;max-height:620px;right:-10vw;bottom:-16vw;
+  background:radial-gradient(circle,rgba(34,211,238,.32),transparent 65%);animation:px-drift-b 30s ease-in-out infinite alternate}
+@keyframes px-drift-a{to{transform:translate3d(14vw,10vw,0) scale(1.15)}}
+@keyframes px-drift-b{to{transform:translate3d(-12vw,-8vw,0) scale(1.1)}}
+
+/* masked line grid */
+.px-grid{inset:0;
+  background-image:linear-gradient(rgba(140,180,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.07) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 10%,transparent 75%);
+          mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 10%,transparent 75%)}
+.px-light .px-grid{background-image:linear-gradient(rgba(34,81,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(34,81,255,.055) 1px,transparent 1px)}
+
+/* dot field */
+.px-dots{inset:0;background-image:radial-gradient(rgba(150,190,255,.22) 1px,transparent 1.4px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 100% 100%,#000,transparent 70%);
+          mask-image:radial-gradient(ellipse 60% 70% at 100% 100%,#000,transparent 70%)}
+.px-light .px-dots{background-image:radial-gradient(rgba(34,81,255,.16) 1px,transparent 1.4px);
+  -webkit-mask-image:radial-gradient(ellipse 55% 65% at 0% 0%,#000,transparent 70%);
+          mask-image:radial-gradient(ellipse 55% 65% at 0% 0%,#000,transparent 70%)}
+
+/* soft mesh for light sections */
+.px-mesh{inset:-10%;
+  background:
+    radial-gradient(40% 50% at 8% 12%,rgba(34,81,255,.07),transparent 70%),
+    radial-gradient(35% 45% at 95% 30%,rgba(34,211,238,.08),transparent 70%),
+    radial-gradient(45% 50% at 70% 110%,rgba(77,107,255,.06),transparent 70%);
+  animation:px-mesh 24s ease-in-out infinite alternate}
+@keyframes px-mesh{to{transform:translate3d(2%,-2%,0) rotate(.6deg)}}
+
+/* diagonal hairlines */
+.px-lines{inset:0;background-image:repeating-linear-gradient(115deg,rgba(34,81,255,.045) 0 1px,transparent 1px 22px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 60%,transparent);opacity:.9}
+
+/* floating geometric rings */
+.px-ring{border-radius:50%;border:1px solid rgba(120,170,255,.16)}
+.px-ring.r1{width:520px;height:520px;right:-180px;top:-200px;animation:px-spin 80s linear infinite}
+.px-ring.r2{width:340px;height:340px;right:-90px;top:-110px;border-style:dashed;border-color:rgba(34,211,238,.18);animation:px-spin 60s linear infinite reverse}
+.px-light .px-ring{border-color:rgba(34,81,255,.1)}
+.px-light .px-ring.r2{border-color:rgba(34,211,238,.22)}
+@keyframes px-spin{to{transform:rotate(360deg)}}
+
+/* image-backed sections and heroes: grain + bottom vignette only */
+.px-vign{left:0;right:0;bottom:0;height:120px;background:linear-gradient(to top,rgba(4,10,22,.35),transparent)}
+
+/* ---------- 3. Time to Reboot: signature scene ---------- */
+#reboot .px-deco{background:
+  radial-gradient(60% 70% at 72% 52%,rgba(34,81,255,.20),transparent 70%),
+  radial-gradient(40% 50% at 10% 90%,rgba(34,211,238,.10),transparent 70%)}
+.px-rb-aurora{left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(34,81,255,.30) 60deg,transparent 120deg,rgba(34,211,238,.22) 200deg,transparent 260deg,rgba(77,107,255,.25) 320deg,transparent 360deg);
+  filter:blur(90px);opacity:.75;animation:px-spin 40s linear infinite}
+.px-rb-floor{left:-25%;right:-25%;bottom:-2px;height:46%;
+  background-image:linear-gradient(rgba(34,211,238,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.22) 1px,transparent 1px);
+  background-size:72px 72px;
+  transform:perspective(520px) rotateX(62deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 85%);mask-image:linear-gradient(to top,#000 0%,transparent 85%);
+  animation:px-floor 6s linear infinite;opacity:.55}
+@keyframes px-floor{to{background-position:0 72px,0 0}}
+.px-rb-canvas{inset:0;width:100%;height:100%;opacity:.9}
+.px-rb-scan{left:0;right:0;height:180px;top:-180px;
+  background:linear-gradient(to bottom,transparent,rgba(34,211,238,.07) 60%,rgba(34,211,238,.16) 98%,transparent);
+  animation:px-scan 9s var(--px-ease) infinite}
+@keyframes px-scan{0%{top:-180px}70%,100%{top:100%}}
+#reboot h2{
+  font-size:clamp(36px,4.6vw,66px)!important;
+}
+#reboot h2 em{display:block}
+#reboot .rb2-list{position:relative}
+#reboot .rb2-s{transition:background-color .45s var(--px-ease),border-color .45s var(--px-ease),translate .45s var(--px-ease)}
+#reboot .rb2-s:hover{translate:4px 0}
+#reboot .rb2-stage::before{content:"";position:absolute;inset:6%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(34,81,255,.28),rgba(34,211,238,.06) 45%,transparent 68%);
+  animation:px-breathe 6s ease-in-out infinite}
+@keyframes px-breathe{50%{transform:scale(1.06);opacity:.75}}
+
+/* ---------- 4. Cards, media and buttons ---------- */
+.px-card{transition:translate .55s var(--px-ease),box-shadow .55s var(--px-ease),border-color .55s var(--px-ease)}
+@media (hover:hover){
+  .px-card:hover{translate:0 -6px}
+  .px-light .px-card.px-boxed:hover{box-shadow:0 24px 50px -24px rgba(16,40,110,.28),0 2px 6px rgba(16,40,110,.06)}
+  .px-dark .px-card.px-boxed:hover{box-shadow:0 28px 60px -28px rgba(0,0,0,.7),0 0 0 1px rgba(120,170,255,.22),0 0 40px -12px rgba(34,81,255,.45)}
+  .px-zoom{transition:scale 1.1s var(--px-ease)!important}
+  .px-card:hover .px-zoom,.px-media:hover .px-zoom{scale:1.06}
+}
+main video{border-radius:inherit}
+
+.px-btn{transition:translate .35s var(--px-ease),filter .35s var(--px-ease),box-shadow .35s var(--px-ease)!important}
+@media (hover:hover){
+  .px-btn:hover{translate:0 -2px;filter:brightness(1.08) saturate(1.05)}
+  .px-btn.px-solid:hover{box-shadow:0 14px 34px -12px rgba(34,81,255,.65)}
+}
+.px-btn:active{translate:0 0}
+:is(a,button,summary):focus-visible{outline:2px solid var(--px-cyan)!important;outline-offset:3px!important;border-radius:6px}
+
+/* ---------- 5. Header, footer, progress ---------- */
+.px-hbeam{position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(59,130,246,.55) 30%,rgba(34,211,238,.8) 50%,rgba(59,130,246,.55) 70%,transparent);
+  opacity:0;transition:opacity .5s}
+.site-header.scrolled .px-hbeam{opacity:1}
+.site-header .nav-request,.site-header nav a{transition:color .3s,background-color .3s,border-color .3s,translate .3s var(--px-ease)}
+
+.site-footer{position:relative;isolation:isolate}
+
+.px-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:200;pointer-events:none;
+  transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--px-blue),var(--px-cyan));box-shadow:0 0 10px rgba(34,211,238,.6)}
+
+/* ---------- 5b. Reference refinements (Dec 2026 screen recording) ---------- */
+/* Navigation: larger, calmer links, active underline, solid primary CTA */
+.site-header{background:rgba(5,10,24,.55)!important;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom-color:rgba(168,207,255,.08)!important}
+.site-header.scrolled{background:rgba(6,12,30,.88)!important}
+@media (min-width:1241px){
+  html body .site-header nav a{
+    font-size:14.5px!important;font-weight:500!important;color:rgba(226,234,250,.82)!important;
+    background:linear-gradient(90deg,var(--px-blue),var(--px-cyan)) no-repeat 50% calc(100% - 6px)/0 2px;
+    transition:color .3s,background-size .45s var(--px-ease)!important;
+  }
+  html body .site-header nav a:hover{color:#fff!important;background-size:100% 2px}
+  html body .site-header nav a[aria-current="page"]{color:#fff!important;background-size:100% 2px}
+}
+html body .site-header .nav-request{
+  background:linear-gradient(135deg,#2251FF,#3B6BFF)!important;border:1px solid rgba(140,175,255,.35)!important;
+  color:#fff!important;font-weight:600!important;border-radius:10px!important;
+  box-shadow:0 10px 30px -10px rgba(34,81,255,.85),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+html body .site-header .nav-request:hover{filter:brightness(1.1)}
+html body .site-header .menu-button{border-radius:10px}
+
+/* Hero: deep-navy space like the reference; the original photo stays, faintly */
+html body .nh{background-color:#040A1C!important}
+html body .nh .nh-bg > i{opacity:.16!important;filter:saturate(.5) hue-rotate(185deg) brightness(.8)}
+html body .nh::after{content:none}
+html body .nh h1{font-weight:600!important;letter-spacing:-.045em!important}
+html body main :is(h1,h2,h3,h4) :not(.px-mono){font-family:inherit!important}
+html body main section.nh #hero-title em,html body main section.nh h1 em{
+  background:linear-gradient(90deg,#6F9BFF 0%,#3FA8FF 45%,#2EC8F0 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;font-style:normal;
+}
+html body .nh :is(.nh-b1,.nh-b2){border-radius:10px!important}
+html body .nh .nh-b1{box-shadow:0 14px 34px -12px rgba(34,81,255,.8),inset 0 1px 0 rgba(255,255,255,.18)!important}
+html body .nh .nh-b2{background:rgba(12,22,44,.6)!important;border:1px solid rgba(160,190,255,.25)!important}
+
+/* Headline colours on light surfaces: deep indigo + vivid blue accent */
+.px-light h2{color:#16207F!important}
+
+/* Light cards: crisp white, hairline border, soft lift */
+.px-light .px-card.px-boxed{border-radius:14px}
+
+/* Time to Reboot: diagram framed in a glass panel */
+#reboot .rb2-stage::after{content:"";position:absolute;inset:-28px -28px -72px;z-index:-2;border-radius:28px;
+  border:1px solid rgba(120,170,255,.16);
+  background:linear-gradient(180deg,rgba(10,20,48,.55),rgba(6,12,30,.35));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 40px 80px -40px rgba(0,0,0,.6)}
+#reboot .rb2-stage{isolation:isolate}
+#reboot .rb2-status{z-index:1}
+@media (max-width:900px){#reboot .rb2-stage::after{inset:-14px -14px -56px;border-radius:20px}}
+
+/* ---------- 5c. Section rhythm, photo + pattern overlays (full-page reference) ---------- */
+.px-line{display:block!important}
+.px-tint{background-color:#F3F6FB!important}
+.px-photo{inset:0;background-size:cover;background-position:center;filter:saturate(.75)}
+.px-photo.px-side{left:35%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%)}
+.px-dark .px-veil{inset:0;background:
+  linear-gradient(180deg,rgba(3,9,24,.9) 0%,rgba(5,14,36,.55) 45%,rgba(3,9,24,.92) 100%),
+  radial-gradient(70% 60% at 85% 10%,rgba(34,81,255,.18),transparent 70%)}
+.px-light .px-photo{filter:grayscale(1) contrast(.9) brightness(1.1)}
+.px-light .px-veil{inset:0;background:linear-gradient(180deg,#F3F6FB 0%,rgba(243,246,251,.55) 50%,#F3F6FB 100%)}
+
+/* Type scale and copy colour, tuned to the reference */
+main section h2{font-size:clamp(30px,3.4vw,50px)!important;line-height:1.1!important}
+.px-light :is(p,li){color:#566178}
+.px-light .px-card :is(p,li){color:#5F6A80}
+.px-dark .v2h-lead,.px-dark h2 + p{color:rgba(214,226,246,.74)!important}
+main section .v2h-lead,main section h2 + p{font-size:clamp(16px,1.15vw,18px);line-height:1.7!important}
+
+/* ---------- 5d. Mobile slide-in drawer (≤1240px) ---------- */
+.px-dhead,.px-dfoot{display:none}
+.px-scrim{position:fixed;inset:0;z-index:85;background:rgba(2,6,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.px-scrim.on{opacity:1;pointer-events:auto}
+html.px-lock,html.px-lock body{overflow:hidden!important}
+@media (max-width:1240px){
+  html body .site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(5,10,24,.94)!important}
+  html body .site-header nav{
+    display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;text-align:left!important;
+    position:fixed!important;inset:0 auto 0 0!important;
+    width:min(86vw,400px)!important;height:100dvh;max-height:100dvh;padding:0!important;gap:0!important;margin:0!important;
+    background:linear-gradient(180deg,#081537 0%,#050C22 55%,#040A1C 100%)!important;
+    border:0!important;border-right:1px solid rgba(120,170,255,.14)!important;
+    box-shadow:30px 0 80px -20px rgba(0,0,0,.7);overflow-y:auto;overscroll-behavior:contain;
+    transform:translateX(-104%);visibility:hidden;
+    transition:transform .45s var(--px-ease),visibility 0s linear .45s;z-index:120;
+  }
+  html body .site-header.open nav{transform:none;visibility:visible;transition:transform .45s var(--px-ease),visibility 0s}
+  html body .site-header nav a{
+    display:block!important;width:auto!important;max-width:none!important;margin:0!important;text-align:left!important;font-size:18px!important;font-weight:500!important;line-height:1.3!important;
+    padding:20px 28px!important;color:#E6EDFA!important;border-bottom:1px solid rgba(184,218,255,.08)!important;
+    background:none!important;transition:background-color .25s,color .25s!important}
+  html body .site-header nav a:hover{background-color:rgba(34,81,255,.1)!important}
+  html body .site-header nav a[aria-current="page"]{background-color:rgba(34,81,255,.2)!important;color:#8DB8FF!important;font-weight:600!important}
+  .px-dhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 24px 26px 28px;
+    border-bottom:1px solid rgba(184,218,255,.1);position:sticky;top:0;background:#081537;z-index:1}
+  .px-dhead img{height:44px;width:auto}
+  .px-dclose{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(184,218,255,.28);background:rgba(255,255,255,.03);color:#fff;font-size:24px;line-height:1;transition:background-color .25s,border-color .25s}
+  .px-dclose:hover{background:rgba(34,81,255,.25);border-color:rgba(140,175,255,.5)}
+  .px-dfoot{display:block;margin-top:auto;padding:22px 24px calc(22px + env(safe-area-inset-bottom));border-top:1px solid rgba(184,218,255,.1)}
+  html body .site-header .px-dfoot .nav-request{display:flex!important;width:100%;justify-content:center;align-items:center;gap:10px;
+    min-height:54px;font-size:17px!important;border-radius:12px!important}
+}
+
+/* ---------- 6. Motion safety ---------- */
+html.motion-off .px-deco *,html.motion-off .px-deco *::after,html.motion-off .px-accent,
+html.motion-off #reboot .rb2-stage::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  .px-deco *,.px-deco *::after,.px-accent,#reboot .rb2-stage::before{animation:none!important}
+  .px-card,.px-btn,.px-zoom{transition:none!important}
+  .px-card:hover,.px-btn:hover{translate:none!important}
+  .px-progress{display:none}
+}
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width:760px){
+  .px-blob{filter:blur(50px);opacity:.45}
+  .px-ring.r1{width:320px;height:320px;right:-140px;top:-140px}
+  .px-ring.r2{display:none}
+  .px-grid{background-size:44px 44px}
+  .px-rb-aurora{width:900px;height:900px;margin:-450px 0 0 -450px;filter:blur(70px)}
+  .px-rb-floor{height:30%;background-size:48px 48px}
+  .px-kick{font-size:12px}
+}
+html,body{overflow-x:clip}
